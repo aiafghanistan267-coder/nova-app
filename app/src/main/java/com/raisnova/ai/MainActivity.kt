@@ -207,7 +207,7 @@ fun RaisNovaApp() {
         if (granted) startVoiceInput() else Toast.makeText(context, "اجازه میکروفون داده نشد", Toast.LENGTH_SHORT).show()
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(Color(0xFF090D16))) {
+    Box(modifier = Modifier.fillMaxSize()) { AnimatedCosmicBackground()
         Column(modifier = Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
             Row(modifier = Modifier.fillMaxWidth().background(Color(0xFF0F172A)).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -362,5 +362,16 @@ suspend fun sendMessageToWorker(serverUrl: String, token: String, history: List<
         else "خطای سرور ($code): " + json.optString("error").ifBlank { response.take(300) }
     } catch (e: Exception) {
         "خطا در اتصال: ${e.localizedMessage ?: "اینترنت را بررسی کنید"}"
+    }
+}
+
+@Composable
+fun AnimatedCosmicBackground() {
+    val inf = rememberInfiniteTransition(label = "bg")
+    val shift by inf.animateFloat(0f, 1000f, infiniteRepeatable(tween(14000, easing = LinearEasing), RepeatMode.Reverse), label = "s")
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(Brush.verticalGradient(listOf(Color(0xFF060B19), Color(0xFF0D152A), Color(0xFF070A14))))
+        drawCircle(Brush.radialGradient(listOf(Color(0x330081FB), Color.Transparent), Offset(size.width * 0.2f + shift * 0.2f, size.height * 0.25f), size.width * 0.7f), radius = size.width * 0.7f, center = Offset(size.width * 0.2f + shift * 0.2f, size.height * 0.25f))
+        drawCircle(Brush.radialGradient(listOf(Color(0x2EA855F7), Color.Transparent), Offset(size.width * 0.8f - shift * 0.2f, size.height * 0.7f), size.width * 0.75f), radius = size.width * 0.75f, center = Offset(size.width * 0.8f - shift * 0.2f, size.height * 0.7f))
     }
 }
