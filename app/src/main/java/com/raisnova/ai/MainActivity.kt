@@ -339,7 +339,7 @@ Text("توقف صحبت و بازگشت به چت", color = Color.White, fontWei
 }
 }
 }
-suspend fun sendMessageToWorker(serverUrl: String, token: String, history: List, prompt: String): String = withContext(Dispatchers.IO) {
+suspend fun sendMessageToWorker(serverUrl: String, token: String, history: List<ChatMessage>, prompt: String): String = withContext(Dispatchers.IO) {
 try {
 val cleanUrl = serverUrl.trim().trimEnd('/')
 if (cleanUrl.isBlank()) return@withContext "لطفاً ابتدا نشانی سرور را وارد کنید."
