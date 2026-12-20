@@ -375,3 +375,14 @@ fun AnimatedCosmicBackground() {
         drawCircle(Brush.radialGradient(listOf(Color(0x2EA855F7), Color.Transparent), Offset(size.width * 0.8f - shift * 0.2f, size.height * 0.7f), size.width * 0.75f), radius = size.width * 0.75f, center = Offset(size.width * 0.8f - shift * 0.2f, size.height * 0.7f))
     }
 }
+
+@Composable
+fun AnimatedCosmicBackground() {
+    val inf = rememberInfiniteTransition(label = "bg")
+    val shift by inf.animateFloat(0f, 1000f, infiniteRepeatable(tween(14000, easing = LinearEasing), RepeatMode.Reverse), label = "s")
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(Brush.verticalGradient(listOf(Color(0xFF060B19), Color(0xFF0D152A), Color(0xFF070A14))))
+        drawCircle(Brush.radialGradient(listOf(Color(0x330081FB), Color.Transparent), Offset(size.width * 0.2f + shift * 0.2f, size.height * 0.25f), size.width * 0.7f), radius = size.width * 0.7f, center = Offset(size.width * 0.2f + shift * 0.2f, size.height * 0.25f))
+        drawCircle(Brush.radialGradient(listOf(Color(0x2EA855F7), Color.Transparent), Offset(size.width * 0.8f - shift * 0.2f, size.height * 0.7f), size.width * 0.75f), radius = size.width * 0.75f, center = Offset(size.width * 0.8f - shift * 0.2f, size.height * 0.7f))
+    }
+}
