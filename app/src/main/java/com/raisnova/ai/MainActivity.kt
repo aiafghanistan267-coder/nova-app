@@ -95,7 +95,7 @@ fun RaisNovaApp() {
         engine = TextToSpeech(context) { status ->
             if (status == TextToSpeech.SUCCESS) {
                 val fa = engine?.setLanguage(Locale("fa", "IR"))
-                if (fa == TextToSpeech.LANG_MISSING_DATA || fa == TextToSpeech.LANG_NOT_SUPPORTED) engine?.setLanguage(Locale.US)
+                if (fa == TextToSpeech.LANG_MISSING_DATA || fa == TextToSpeech.LANG_NOT_SUPPORTED) engine?.setLanguage(Locale("fa", "IR"))
                 engine?.setPitch(1.05f)
                 engine?.setSpeechRate(0.98f)
                 engine?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
