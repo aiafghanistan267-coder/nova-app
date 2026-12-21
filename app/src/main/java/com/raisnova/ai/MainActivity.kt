@@ -92,7 +92,7 @@ fun RaisNovaApp() {
     var tts by remember { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(Unit) {
         var engine: TextToSpeech? = null
-        engine = TextToSpeech(context) { status ->
+        engine = TextToSpeech(context, { status ->
             if (status == TextToSpeech.SUCCESS) {
                 val fa = engine?.setLanguage(Locale("fa", "IR"))
                 if (fa == TextToSpeech.LANG_MISSING_DATA || fa == TextToSpeech.LANG_NOT_SUPPORTED) engine?.setLanguage(Locale("fa", "IR"))
