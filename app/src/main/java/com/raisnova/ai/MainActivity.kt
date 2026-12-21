@@ -102,7 +102,7 @@ fun RaisNovaApp() {
                     override fun onStart(id: String?) { isSpeaking = true }
                     override fun onDone(id: String?) { isSpeaking = false }
                     @Deprecated("Deprecated in Java") override fun onError(id: String?) { isSpeaking = false }
-                }, "com.reecedunn.espeak")
+                })
             }
         }
         tts = engine
