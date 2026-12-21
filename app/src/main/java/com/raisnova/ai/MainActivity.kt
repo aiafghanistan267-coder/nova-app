@@ -104,6 +104,7 @@ fun RaisNovaApp() {
                     @Deprecated("Deprecated in Java") override fun onError(id: String?) { isSpeaking = false }
                 })
             }
+        }, "com.reecedunn.espeak")
         }
         tts = engine
         onDispose { engine?.stop(); engine?.shutdown() }
