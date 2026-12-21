@@ -105,7 +105,6 @@ fun RaisNovaApp() {
                 })
             }
         }, "com.reecedunn.espeak")
-        }
         tts = engine
         onDispose { engine?.stop(); engine?.shutdown() }
     }
