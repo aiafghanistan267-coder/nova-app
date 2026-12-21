@@ -384,3 +384,7 @@ else "خطای سرور ($code): " + json.optString("error").ifBlank { response.
 "خطا در اتصال: ${e.localizedMessage ?: "اینترنت را بررسی کنید"}"
 }
 }
+fun stopSpeaking() {
+    try { mediaPlayer?.stop(); tts?.stop() } catch (_: Exception) {}
+    isSpeaking = false
+}
