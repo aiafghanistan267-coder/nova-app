@@ -8,6 +8,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.speech.RecognizerIntent
+import android.media.MediaPlayer
+import android.net.Uri
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.widget.Toast
@@ -106,14 +108,32 @@ fun RaisNovaApp() {
             }
         }, "com.reecedunn.espeak")
         tts = engine
-        onDispose { engine?.stop(); engine?.shutdown() }
-    }
-
+    var mediaPlayer: MediaPlayer? = null
     fun speakOut(text: String) {
         if (!voiceEnabled) return
-        speakingText = text
+        val clean = text.replace("*", "").replace("#", "").take(190).trim()
+        if (clean.isEmpty()) return
+        speakingText = clean
         isSpeaking = true
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), "NOVA_TTS_ID")
+        try {
+            mediaPlayer?.stop()
+            mediaPlayer?.release()
+            val h = listOf("translate", "google", "com").joinToString(".")
+            val url = "https://$h/translate_tts?ie=UTF-8&q=" + Uri.encode(clean) + "&tl=fa&client=tw-ob"
+            mediaPlayer = MediaPlayer().apply {
+                setDataSource(url)
+                setOnPreparedListener { start() }
+                setOnCompletionListener { isSpeaking = false }
+                setOnErrorListener { _, _, _ -> isSpeaking = false; true }
+                prepareAsync()
+            }
+        } catch (e: Exception) {
+            isSpeaking = false
+        }
+    }
+    fun stopSpeaking() {
+        try { mediaPlayer?.stop() } catch (_: Exception) {}
+        isSpeaking = false
     }
     fun stopSpeaking() { tts?.stop(); isSpeaking = false }
 
