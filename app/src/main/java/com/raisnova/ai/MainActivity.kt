@@ -92,7 +92,7 @@ fun RaisNovaApp() {
     var tts by remember { mutableStateOf<TextToSpeech?>(null) }
     DisposableEffect(Unit) {
         var engine: TextToSpeech? = null
-        engine = TextToSpeech(context) { status ->
+        engine = TextToSpeech(context, { status -> status ->
             if (status == TextToSpeech.SUCCESS) {
                 val fa = engine?.setLanguage(Locale("fa", "IR"))
                 if (fa == TextToSpeech.LANG_MISSING_DATA || fa == TextToSpeech.LANG_NOT_SUPPORTED) engine?.setLanguage(Locale("fa", "IR"))
@@ -102,7 +102,7 @@ fun RaisNovaApp() {
                     override fun onStart(id: String?) { isSpeaking = true }
                     override fun onDone(id: String?) { isSpeaking = false }
                     @Deprecated("Deprecated in Java") override fun onError(id: String?) { isSpeaking = false }
-                })
+                }, "com.reecedunn.espeak")
             }
         }
         tts = engine
